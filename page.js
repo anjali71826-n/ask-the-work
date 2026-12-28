@@ -20,11 +20,11 @@ function receipt(record) {
   const claim = make('p', 'claim');
   claim.append(make('strong', '', record.value), ` ${record.claim}`);
   const quote = make('blockquote');
-  quote.append(make('mark', '', record.quote));
+  quote.textContent = record.quote;
   card.append(claim, quote);
   if (record.caveat) {
     const caveat = make('p', 'caveat');
-    caveat.append(make('span', '', 'Caveat'), ` ${record.caveat}`);
+    caveat.append(make('span', '', 'Caveat'), record.caveat);
     card.append(caveat);
   }
   const link = make('a', '', `Open in ${PROJECTS[record.project].name}`);
@@ -39,6 +39,13 @@ const proof = document.querySelector('#proof');
 const title = document.querySelector('#proof-title');
 const shown = document.querySelector('#shown');
 const sources = document.querySelector('#sources');
+
+// The orb of the voicebot's call screen, moving while the chat looks for a source.
+function searching() {
+  const stage = make('div', 'stage live');
+  stage.append(make('span', 'orb'), make('p', '', 'Looking for the source'));
+  return stage;
+}
 
 function showProof(heading, nodes, source) {
   title.textContent = heading;
@@ -77,7 +84,7 @@ document.querySelector('aiconnect-chat').tools = {
       const records = recordsOf(args.ids);
       showProof(`Proof for this answer (${records.length})`, records.map(receipt));
     } else {
-      showProof('Proof', [make('p', 'empty', 'Looking for the source of this answer.')]);
+      showProof('Proof', [searching()]);
     }
     return result;
   },

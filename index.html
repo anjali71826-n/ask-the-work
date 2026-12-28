@@ -5,24 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ask the work</title>
     <meta name="description" content="Ask about Anjali Srivastava's design work. Every answer shows the sentence it came from, and its caveat." />
-    <meta name="theme-color" content="#f4f5f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141616" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151817'/%3E%3Crect x='7' y='13' width='18' height='7' rx='1' fill='%23d8f26a'/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23231a8c'/%3E%3Cstop offset='.5' stop-color='%23ef5a63'/%3E%3Cstop offset='1' stop-color='%239cc8ff'/%3E%3C/linearGradient%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <!-- Free answers and Sign in with TensorPass need a site key: add data-site-key="tpk_..." to this tag. -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
     <script type="module" src="page.js"></script>
   </head>
   <body>
+    <header class="bar">
+      <span class="orb" aria-hidden="true"></span>
+      <h1>Ask the work</h1>
+      <p>Work by <a href="https://www.uiuxanjali.com/">Anjali Srivastava</a></p>
+      <a class="code" href="https://github.com/anjali71826-n/ask-the-work">View code</a>
+    </header>
     <div class="app">
-      <nav class="side" aria-label="Sources">
-        <h1><span class="mark" aria-hidden="true"></span>Ask the work</h1>
-        <h2>Sources</h2>
+      <nav class="side" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
         <ul id="sources"></ul>
-        <p class="by">Work by <a href="https://www.uiuxanjali.com/">Anjali Srivastava</a><a class="code" href="https://github.com/anjali71826-n/ask-the-work">View the code</a></p>
       </nav>
       <main class="talk">
         <aiconnect-chat variant="inline" credit
@@ -37,7 +40,8 @@
       <aside class="proof" id="proof" aria-labelledby="proof-title">
         <h2 id="proof-title">Proof</h2>
         <div id="shown" aria-live="polite">
-          <p class="empty">Each answer puts its source here: the number, the exact sentence it came from, and the caveat. Or pick a source to read everything the chat can cite.</p>
+          <div class="stage"><span class="orb" aria-hidden="true"></span></div>
+          <p class="empty">Each answer puts its proof here: the number, the exact sentence it came from, and the caveat. Or pick a source to read everything the chat can cite.</p>
         </div>
       </aside>
     </div>

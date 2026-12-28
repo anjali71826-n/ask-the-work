@@ -1,124 +1,132 @@
-/* A chat app in three panes: sources, conversation, proof. One colour does one job: the marker highlights the
-   sentence an answer rests on. */
+/* The look of the voicebot's Live Monitoring screen: a grey shell, white rounded panes, IBM Plex Sans, indigo for
+   what is active, and the orb of its call screen. */
 :root {
-  color-scheme: light dark;
-  --side: #f4f5f5;
-  --talk: #ffffff;
-  --ink: #151817;
-  --mut: #5d6462;
-  --rule: #e1e4e3;
-  --hover: #e8ebea;
-  --marker: #e2f592;
-  --focus: #40691a;
+  color-scheme: light;
+  --shell: #f1f1f4;
+  --pane: #ffffff;
+  --ink: #1f2024;
+  --mut: #5c5e68;
+  --rule: #e2e2e8;
+  --indigo: #3f48a5;
+  --active: #dfe1f0;
+  --bubble: #ebedfa;
+  --amber: #fbe7c0;
+  --amber-ink: #6b4300;
 
   --aic-ink: var(--ink);
   --aic-muted: var(--mut);
-  --aic-ground: var(--side);
-  --aic-surface: var(--talk);
+  --aic-ground: #f7f7fa;
+  --aic-surface: var(--pane);
   --aic-border: var(--rule);
-  --aic-accent: var(--ink);
-  --aic-accent-ink: var(--talk);
-  --aic-focus: var(--focus);
-  --aic-halo: var(--hover);
+  --aic-accent: var(--indigo);
+  --aic-accent-ink: #ffffff;
+  --aic-focus: var(--indigo);
+  --aic-cyan: #6f5bd6;
+  --aic-cyan-soft: #a99cf0;
+  --aic-cyan-faint: var(--bubble);
+  --aic-halo: var(--bubble);
   --aic-radius: 0px;
-  --aic-inline-height: 100dvh;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --side: #141616;
-    --talk: #1b1e1d;
-    --ink: #eef1f0;
-    --mut: #9ba3a0;
-    --rule: #2d3230;
-    --hover: #262a29;
-    --marker: #45551a;
-    --focus: #c5e35a;
-    --aic-field-edge: #747b78;
-    --aic-danger: #ff8a7a;
-  }
+  --aic-inline-height: calc(100dvh - 64px);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--side);
+  background: var(--shell);
   color: var(--ink);
-  font: 400 14px/1.5 Geist, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 400 14px/1.5 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-a { color: inherit; text-decoration-color: var(--mut); text-underline-offset: 3px; }
-a:hover { text-decoration-color: currentcolor; }
-:is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+a { color: inherit; text-underline-offset: 3px; }
+:is(a, button):focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 6px; }
 
-.app { display: grid; grid-template-columns: 236px minmax(0, 1fr) 360px; height: 100dvh; overflow: hidden; }
+.orb {
+  display: block;
+  flex: none;
+  width: 26px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 8% 88%, #efe3fb 0 22%, transparent 42%),
+    radial-gradient(circle at 34% 12%, #1d1690 0 10%, transparent 38%),
+    radial-gradient(circle at 62% 8%, #ee3f63 0 14%, transparent 46%),
+    radial-gradient(circle at 96% 38%, #f08a5d 0 12%, transparent 48%),
+    radial-gradient(circle at 72% 96%, #c4defb 0 16%, transparent 50%),
+    linear-gradient(200deg, #f3b9b4, #5d8fe8 70%);
+}
 
-.side { display: flex; flex-direction: column; padding: 18px 12px; overflow-y: auto; }
-h1 { display: flex; align-items: center; gap: 10px; margin: 0 8px 28px; font-size: 15px; font-weight: 600; }
-.mark { width: 20px; height: 20px; border-radius: 5px; background: linear-gradient(transparent 38%, #d8f26a 38% 68%, transparent 68%) 50% / 60% 100% no-repeat #2a302e; }
-h2 { margin: 0; font-size: 13px; font-weight: 500; }
-.side h2 { margin: 0 8px 6px; color: var(--mut); }
+.bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--rule); background: var(--pane); }
+h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.bar p { margin: 0 0 0 auto; color: var(--mut); }
+.code { padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px; font-weight: 500; text-decoration: none; }
+.code:hover { background: var(--shell); }
 
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr) 360px; gap: 6px; height: calc(100dvh - 52px); padding: 6px 6px 6px 0; }
+
+.side { padding: 14px 10px; margin: -6px 0; border-right: 1px solid var(--rule); background: var(--pane); overflow-y: auto; }
+.side h2 { margin: 0 0 8px 10px; color: var(--mut); font-size: 13px; font-weight: 500; }
 ul { margin: 0; padding: 0; list-style: none; }
 .side button {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 8px;
+  margin-bottom: 2px;
+  padding: 8px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.side button:hover, .side button[aria-pressed='true'] { background: var(--hover); }
-.side button[aria-pressed='true'] { font-weight: 500; }
-.code { display: table; }
+.side button:hover { background: var(--shell); }
+.side button[aria-pressed='true'] { background: var(--active); font-weight: 600; }
 .count { color: var(--mut); font-variant-numeric: tabular-nums; font-weight: 400; }
-.by { margin: auto 8px 0; padding-top: 24px; color: var(--mut); font-size: 13px; line-height: 1.7; }
 
+.talk, .proof { border: 1px solid var(--rule); border-radius: 8px; background: var(--pane); }
 /* The chat fills its pane edge to edge, so its own frame is pushed out of sight. */
-.talk { overflow: hidden; border: solid var(--rule); border-width: 0 1px; background: var(--talk); }
-aiconnect-chat { display: block; max-width: 800px; margin: -1px auto; }
+.talk { overflow: hidden; }
+aiconnect-chat { display: block; margin: -1px; }
 
 .proof { overflow-y: auto; }
-.proof h2 { position: sticky; top: 0; padding: 20px; background: var(--side); font-size: 14px; }
-#shown { padding: 0 20px 24px; }
-.empty { margin: 0; color: var(--mut); text-wrap: pretty; }
+.proof h2 { position: sticky; top: 0; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--rule); background: var(--pane); font-size: 15px; font-weight: 600; }
+#shown { padding: 16px; }
+.empty { margin: 16px 0 0; color: var(--mut); text-wrap: pretty; }
+.stage { display: grid; place-items: center; gap: 20px; padding: 44px 0; border: 1px solid var(--rule); border-radius: 10px; }
+.stage .orb { width: 128px; }
+.stage p { margin: 0; color: var(--mut); }
 
-.receipt { padding: 0 0 20px; }
-.receipt + .receipt { padding-top: 20px; border-top: 1px solid var(--rule); }
+/* A record reads like a turn of the transcript: the number, then what was written, in the bot's bubble. */
+.receipt + .receipt { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
 .receipt > * { margin: 0; }
 .receipt > * + * { margin-top: 10px; }
-.claim strong { display: block; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-mark { padding: 2px 0; background: var(--marker); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-blockquote { line-height: 1.7; }
+.claim strong { display: block; font-size: 22px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+blockquote { padding: 10px 12px; border-radius: 8px; background: var(--bubble); }
 .caveat { color: var(--mut); }
-.caveat span { color: var(--ink); font-weight: 500; }
-.receipt a { display: inline-block; padding: 4px 0; }
+.caveat span { display: table; margin-bottom: 4px; padding: 1px 8px; border-radius: 4px; background: var(--amber); color: var(--amber-ink); font-size: 13px; font-weight: 500; }
+.receipt a { display: inline-block; padding: 4px 0; color: var(--indigo); font-weight: 500; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .live .orb { animation: listen 1.6s ease-in-out infinite; }
+  @keyframes listen { 50% { transform: scale(1.08) rotate(24deg); } }
+}
 
 @media (max-width: 1100px) and (min-width: 901px) {
-  .app { grid-template-columns: 200px minmax(0, 1fr) 300px; }
+  .app { grid-template-columns: 196px minmax(0, 1fr) 300px; }
 }
 
 /* On a phone: sources in a row on top, then the chat, with the proof's title in view under it. */
 @media (max-width: 900px) {
-  :root { --aic-inline-height: calc(100dvh - 156px); }
-  .app { display: block; height: auto; overflow: visible; }
-  .side { display: block; padding: 14px 0 10px; }
-  h1 { margin: 0 16px 10px; }
-  .side h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .side ul { display: flex; gap: 6px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
-  .side button { padding: 8px 12px; border: 1px solid var(--rule); white-space: nowrap; }
-  .talk { border-width: 1px 0; }
-  .proof { overflow: visible; min-height: 100dvh; }
-  .proof h2 { padding: 16px; }
-  #shown { padding: 0 16px 32px; }
-  .side { position: relative; }
-  .by { position: absolute; top: 12px; right: 16px; margin: 0; padding: 0; }
+  :root { --aic-inline-height: calc(100dvh - 172px); }
   .code { display: none; }
+  .app { display: block; height: auto; padding: 0 6px 6px; }
+  .side { margin: 0 -6px 6px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--rule); }
+  .side h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .side ul { display: flex; gap: 6px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .side button { margin: 0; padding: 8px 12px; border: 1px solid var(--rule); white-space: nowrap; }
+  .proof { margin-top: 6px; min-height: 100dvh; overflow: visible; }
+  .proof h2 { border-radius: 8px 8px 0 0; }
 }
