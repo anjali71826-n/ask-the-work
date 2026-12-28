@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask the work · Anjali Srivastava</title>
+    <meta name="description" content="Ask about Anjali Srivastava's design work. Every answer shows the sentence it came from, and its caveat." />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Free answers and Sign in with TensorPass need a site key: add data-site-key="tpk_..." to this tag. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="home" href="https://www.uiuxanjali.com/">Anjali Srivastava</a>
+        <h1>Ask the work, <em>get the receipt</em></h1>
+        <p>Ask anything about my case studies. Each answer comes with the sentence it is based on and the caveat that goes with it, including the numbers that went the wrong way.</p>
+      </header>
+      <div class="ask">
+        <aiconnect-chat variant="inline" credit
+          heading="Ask about my work"
+          placeholder="Ask about a project, a decision or a number"
+          intro="Answers run on your own AI account, through AI Connect."
+          suggestions='["What went wrong, and what changed?", "Show me product ownership, not just screens", "How is AI kept safe in the voicebot?"]'
+          tool-labels='{"find_evidence": "Looking through the case studies", "list_projects": "Listing the projects"}'
+          guards='{"allowedLinkHosts": ["www.uiuxanjali.com"], "visibleTools": ["find_evidence", "list_projects"]}'
+          system="You answer questions about the design and product work of Anjali Srivastava, for hiring teams. Call find_evidence before every answer about the work. Use only what it returns. Then call show_receipts with the ids of the 1 to 3 records you rely on, and write the answer in two to four short sentences. When a record has a caveat, say it in the answer. When the evidence does not cover the question, say the portfolio does not show it and name the closest thing it does show. Never judge overall fit, guess a skill or give a number that is not in a record. Refer to Anjali by name. Write no links, since the receipts carry them. Answer in the visitor's language."></aiconnect-chat>
+        <aside aria-labelledby="receipts-title">
+          <h2 id="receipts-title">Latest receipts</h2>
+          <div id="shown" class="receipts" aria-live="polite"><p class="empty">Ask a question. The sentences behind the answer show up here, with a link to where I wrote them.</p></div>
+        </aside>
+      </div>
+      <section class="all" aria-labelledby="all-title">
+        <h2 id="all-title">Everything the chat can cite</h2>
+        <p><span id="count"></span> records, readable without any AI. If it is not here, the chat should say the portfolio does not show it.</p>
+        <div id="ledger"></div>
+      </section>
+    </main>
+  </body>
+</html>
