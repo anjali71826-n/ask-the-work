@@ -5,16 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ask the work · Anjali Srivastava</title>
     <meta name="description" content="Ask about Anjali Srivastava's design work. Every answer shows the sentence it came from, and its caveat." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%235a54c7'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <!-- Free answers and Sign in with TensorPass need a site key: add data-site-key="tpk_..." to this tag. -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
     <script type="module" src="page.js"></script>
   </head>
   <body>
+    <nav class="nav" aria-label="Portfolio">
+      <a href="https://www.uiuxanjali.com/#work">Work</a>
+      <a href="https://www.uiuxanjali.com/genai-lab.html">Build</a>
+      <a href="https://www.uiuxanjali.com/about.html">About</a>
+      <a href="./" aria-current="page">Ask</a>
+    </nav>
     <main>
       <header>
-        <a class="home" href="https://www.uiuxanjali.com/">Anjali Srivastava</a>
-        <h1>Ask the work, <em>get the receipt</em></h1>
+        <a class="hello" href="https://www.uiuxanjali.com/">
+          <img src="https://www.uiuxanjali.com/uploads/avatar-v2.jpg" alt="" width="44" height="44" />
+          <span><b>Anjali Srivastava</b>Designer and builder · Bengaluru</span>
+        </a>
+        <h1>Ask the work, <span class="s">get the receipt</span></h1>
         <p>Ask anything about my case studies. Each answer comes with the sentence it is based on and the caveat that goes with it, including the numbers that went the wrong way.</p>
       </header>
       <div class="ask">
@@ -27,15 +40,19 @@
           guards='{"allowedLinkHosts": ["www.uiuxanjali.com"], "visibleTools": ["find_evidence", "list_projects"]}'
           system="You answer questions about the design and product work of Anjali Srivastava, for hiring teams. Call find_evidence before every answer about the work. Use only what it returns. Then call show_receipts with the ids of the 1 to 3 records you rely on, and write the answer in two to four short sentences. When a record has a caveat, say it in the answer. When the evidence does not cover the question, say the portfolio does not show it and name the closest thing it does show. Never judge overall fit, guess a skill or give a number that is not in a record. Refer to Anjali by name. Write no links, since the receipts carry them. Answer in the visitor's language."></aiconnect-chat>
         <aside aria-labelledby="receipts-title">
-          <h2 id="receipts-title">Latest receipts</h2>
+          <h2 id="receipts-title" class="label">Latest receipts</h2>
           <div id="shown" class="receipts" aria-live="polite"><p class="empty">Ask a question. The sentences behind the answer show up here, with a link to where I wrote them.</p></div>
         </aside>
       </div>
       <section class="all" aria-labelledby="all-title">
-        <h2 id="all-title">Everything the chat can cite</h2>
+        <h2 id="all-title" class="label">Everything the chat can cite</h2>
         <p><span id="count"></span> records, readable without any AI. If it is not here, the chat should say the portfolio does not show it.</p>
         <div id="ledger"></div>
       </section>
     </main>
+    <footer>
+      <a href="https://www.uiuxanjali.com/">uiuxanjali.com</a>
+      <a href="https://github.com/anjali71826-n/ask-the-work">Code</a>
+    </footer>
   </body>
 </html>

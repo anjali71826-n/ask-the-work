@@ -5,9 +5,9 @@
 export const SITE = 'https://www.uiuxanjali.com';
 
 export const PROJECTS = {
-  harmony: { name: 'Contact center workspace', page: 'contact-center-workspace.html' },
-  voicebot: { name: 'Voicebot', page: 'ai-voicebot.html' },
-  chatbots: { name: 'Chatbots', page: 'cogno-ai-chatbot.html' },
+  harmony: { name: 'Contact center workspace', page: 'contact-center-workspace.html', thumb: 'assets/thumbs/workspace-v2.jpg' },
+  voicebot: { name: 'Voicebot', page: 'ai-voicebot.html', thumb: 'assets/thumbs/voicebot-v2.jpg' },
+  chatbots: { name: 'Chatbots', page: 'cogno-ai-chatbot.html', thumb: 'assets/thumbs/chatbots-v2.jpg' },
   signal: { name: 'Signal design system', page: 'signal-design-system.html' },
   build: { name: 'Side projects', page: 'genai-lab.html' },
 };

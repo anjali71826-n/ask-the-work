@@ -1,6 +1,6 @@
 // Draws the receipts, beside the chat and in the full list, and hands the tools to the chat.
 
-import { EVIDENCE, PROJECTS, linkOf } from './work.js';
+import { EVIDENCE, PROJECTS, SITE, linkOf } from './work.js';
 import { recordsOf, tools } from './tools.js';
 
 const make = (tag, className, text) => {
@@ -47,9 +47,20 @@ document.querySelector('aiconnect-chat').tools = {
 };
 
 const ledger = document.querySelector('#ledger');
-for (const [id, { name }] of Object.entries(PROJECTS)) {
+for (const [id, { name, thumb }] of Object.entries(PROJECTS)) {
   const group = make('section');
-  group.append(make('h3', '', name));
+  const title = make('h3');
+  const picture = make('span', 'th', thumb ? '' : name[0]);
+  picture.setAttribute('aria-hidden', 'true');
+  if (thumb) {
+    const image = make('img');
+    image.src = `${SITE}/${thumb}`;
+    image.alt = '';
+    image.loading = 'lazy';
+    picture.append(image);
+  }
+  title.append(picture, name);
+  group.append(title);
   for (const record of EVIDENCE.filter(({ project }) => project === id)) {
     const row = make('details');
     const line = make('summary');
