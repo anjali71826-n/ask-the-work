@@ -1,6 +1,7 @@
-// Draws the receipts, beside the chat and in the full list, and hands the tools to the chat.
+// The page around the chat: the list of sources, and the proof panel that shows either the receipts of the latest
+// answer or every record of the source the visitor picked.
 
-import { EVIDENCE, PROJECTS, SITE, linkOf } from './work.js';
+import { EVIDENCE, PROJECTS, linkOf } from './work.js';
 import { recordsOf, tools } from './tools.js';
 
 const make = (tag, className, text) => {
@@ -16,15 +17,17 @@ const make = (tag, className, text) => {
 
 function receipt(record) {
   const card = make('article', 'receipt');
-  const head = make('p', 'receipt-claim');
-  head.append(make('strong', '', record.value), ` ${record.claim}`);
-  card.append(head, make('blockquote', '', record.quote));
+  const claim = make('p', 'claim');
+  claim.append(make('strong', '', record.value), ` ${record.claim}`);
+  const quote = make('blockquote');
+  quote.append(make('mark', '', record.quote));
+  card.append(claim, quote);
   if (record.caveat) {
-    const caveat = make('p', 'receipt-caveat');
+    const caveat = make('p', 'caveat');
     caveat.append(make('span', '', 'Caveat'), ` ${record.caveat}`);
     card.append(caveat);
   }
-  const link = make('a', '', `Read it in ${PROJECTS[record.project].name}`);
+  const link = make('a', '', `Open in ${PROJECTS[record.project].name}`);
   link.href = linkOf(record);
   link.target = '_blank';
   link.rel = 'noopener';
@@ -32,42 +35,50 @@ function receipt(record) {
   return card;
 }
 
-// The receipts for the latest answer sit beside the chat. A new search clears them, so an old source never stands
-// next to a new answer.
+const proof = document.querySelector('#proof');
+const title = document.querySelector('#proof-title');
 const shown = document.querySelector('#shown');
-const empty = shown.firstElementChild;
+const sources = document.querySelector('#sources');
 
+function showProof(heading, nodes, source) {
+  title.textContent = heading;
+  shown.replaceChildren(...nodes);
+  proof.scrollTop = 0;
+  for (const button of sources.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.source === source));
+  }
+}
+
+for (const [id, { name }] of Object.entries(PROJECTS)) {
+  const records = EVIDENCE.filter(({ project }) => project === id);
+  const button = make('button', '', name);
+  button.type = 'button';
+  button.dataset.source = id;
+  button.setAttribute('aria-pressed', 'false');
+  button.append(make('span', 'count', String(records.length)));
+  button.addEventListener('click', () => {
+    showProof(name, records.map(receipt), id);
+    // On a phone the panel sits under the chat.
+    if (matchMedia('(max-width: 900px)').matches) {
+      proof.scrollIntoView();
+    }
+  });
+  const item = make('li');
+  item.append(button);
+  sources.append(item);
+}
+
+// A new search clears the panel, so an old source never stands next to a new answer.
 document.querySelector('aiconnect-chat').tools = {
   listTools: tools.listTools,
   async callTool(name, args) {
     const result = await tools.callTool(name, args);
-    shown.replaceChildren(...(name === 'show_receipts' ? recordsOf(args.ids).map(receipt) : [empty]));
+    if (name === 'show_receipts') {
+      const records = recordsOf(args.ids);
+      showProof(`Proof for this answer (${records.length})`, records.map(receipt));
+    } else {
+      showProof('Proof', [make('p', 'empty', 'Looking for the source of this answer.')]);
+    }
     return result;
   },
 };
-
-const ledger = document.querySelector('#ledger');
-for (const [id, { name, thumb, mark }] of Object.entries(PROJECTS)) {
-  const group = make('section');
-  const title = make('h3');
-  const picture = make('span', 'th', mark);
-  picture.setAttribute('aria-hidden', 'true');
-  if (thumb) {
-    const image = make('img');
-    image.src = `${SITE}/${thumb}`;
-    image.alt = '';
-    image.loading = 'lazy';
-    picture.append(image);
-  }
-  title.append(picture, name);
-  group.append(title);
-  for (const record of EVIDENCE.filter(({ project }) => project === id)) {
-    const row = make('details');
-    const line = make('summary');
-    line.append(make('strong', '', record.value), make('span', '', record.claim));
-    row.append(line, receipt(record));
-    group.append(row);
-  }
-  ledger.append(group);
-}
-document.querySelector('#count').textContent = String(EVIDENCE.length);

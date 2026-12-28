@@ -18,7 +18,7 @@ A chat on a portfolio is easy to distrust. The model can round a number up, drop
 
 `work.js` holds 20 records, `tools.js` gives the model three read-only tools that run in the page, and `page.js` draws the receipts. There is no server and no provider key.
 
-Receipts sit beside the chat because `renderToolResults` on the web component is in the AI Connect README but not in the released 0.1.27. Once it is released they can move under each answer.
+Receipts sit in the proof panel because `renderToolResults` on the web component is in the AI Connect README but not in the released 0.1.27. Once it is released they can move under each answer.
 
 ## Run it
 
