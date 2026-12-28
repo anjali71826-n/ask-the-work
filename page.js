@@ -47,10 +47,10 @@ document.querySelector('aiconnect-chat').tools = {
 };
 
 const ledger = document.querySelector('#ledger');
-for (const [id, { name, thumb }] of Object.entries(PROJECTS)) {
+for (const [id, { name, thumb, mark }] of Object.entries(PROJECTS)) {
   const group = make('section');
   const title = make('h3');
-  const picture = make('span', 'th', thumb ? '' : name[0]);
+  const picture = make('span', 'th', mark);
   picture.setAttribute('aria-hidden', 'true');
   if (thumb) {
     const image = make('img');

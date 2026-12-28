@@ -143,6 +143,7 @@ footer a { text-decoration: none; }
 }
 
 @media (max-width: 560px) {
+  .nav { position: absolute; }
   main { padding-top: 88px; }
   h1 { font-size: 27px; }
   aiconnect-chat { margin: 0 -10px; padding: 10px; }
